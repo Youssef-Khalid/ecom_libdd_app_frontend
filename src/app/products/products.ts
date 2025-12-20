@@ -1,5 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {NgForOf} from '@angular/common';
+import {Product} from '../services/product';
 
 @Component({
   selector: 'app-products',
@@ -12,15 +13,24 @@ import {NgForOf} from '@angular/common';
 export class Products implements OnInit{
   products : any;
 
-  constructor() {
+  constructor(private productService : Product) {
+
   }
 
   ngOnInit(): void {
-      this.products = [
-        {id: 1, name : "Computer", price: 2300, selected : true},
-        {id: 2, name : "Printer", price: 1200, selected : false},
-        {id: 3 ,name : "Smart Phone", price: 1100, selected : true}
-      ]
+    this.getAllProducts();
   }
 
+  getAllProducts():void{
+    this.products = this.productService.getAllProducts();
+  }
+
+  handleDelete(product: any) {
+    let v = confirm('êtes vous sûre de vouloir supprimer?')
+    if (v){
+      this.productService.deleteProduct(product);
+      this.getAllProducts();
+    }
+
+  }
 }
